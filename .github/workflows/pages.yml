@@ -27,6 +27,14 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Prepare root-level Pages files
+        run: |
+          cp dist/html/index.html dist/index.html
+          cp dist/html/destination.html dist/destination.html
+          sed -i 's|\.\./css/|css/|g' dist/index.html dist/destination.html
+          sed -i 's|\.\./js/|js/|g' dist/index.html dist/destination.html
+          sed -i 's|\.\./images/|images/|g' dist/index.html dist/destination.html
+
       - name: Upload dist artifact
         uses: actions/upload-pages-artifact@v3
         with:
