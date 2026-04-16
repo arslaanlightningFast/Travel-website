@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#e3f2fd"/>
+  <rect y="330" width="800" height="170" fill="#8ecae6"/>
+  <g fill="#ffffff">
+    <rect x="120" y="230" width="120" height="100"/>
+    <rect x="280" y="210" width="130" height="120"/>
+    <rect x="450" y="240" width="140" height="90"/>
+  </g>
+  <g fill="#219ebc">
+    <circle cx="180" cy="220" r="22"/>
+    <circle cx="345" cy="205" r="25"/>
+    <circle cx="520" cy="235" r="20"/>
+  </g>
+  <text x="34" y="56" fill="#1d3557" font-size="34" font-family="Arial">Santorini</text>
+</svg>

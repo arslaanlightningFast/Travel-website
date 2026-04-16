@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#fdebd3"/>
+  <rect x="120" y="180" width="560" height="220" fill="#c97c5d"/>
+  <g fill="#a45b3f">
+    <rect x="150" y="210" width="60" height="160"/>
+    <rect x="240" y="210" width="60" height="160"/>
+    <rect x="330" y="210" width="60" height="160"/>
+    <rect x="420" y="210" width="60" height="160"/>
+    <rect x="510" y="210" width="60" height="160"/>
+    <rect x="600" y="210" width="60" height="160"/>
+  </g>
+  <text x="34" y="56" fill="#6d2e1f" font-size="36" font-family="Arial">Rome</text>
+</svg>

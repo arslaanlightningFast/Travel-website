@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#67d9ff"/><stop offset="1" stop-color="#0f4c75"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <circle cx="650" cy="110" r="42" fill="#ffd166"/>
+  <path d="M0 320 Q180 280 360 320 T800 320 V500 H0Z" fill="#1b9aaa"/>
+  <path d="M0 360 Q180 320 360 360 T800 360 V500 H0Z" fill="#147a9e" opacity="0.85"/>
+  <path d="M0 410 Q180 370 360 410 T800 410 V500 H0Z" fill="#105b7a" opacity="0.95"/>
+  <text x="34" y="56" fill="white" font-size="36" font-family="Arial">Bali</text>
+</svg>

@@ -1,0 +1,33 @@
+{
+  "name": "travel-website",
+  "version": "1.0.0",
+  "description": "Modern travel discovery website with performance-focused build pipeline.",
+  "main": "index.js",
+  "scripts": {
+    "build": "gulp build",
+    "dev": "gulp",
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "travel",
+    "bootstrap",
+    "gulp",
+    "service-worker",
+    "performance"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "gulp": "^5.0.1",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-concat": "^2.6.1",
+    "gulp-htmlmin": "^5.0.1",
+    "gulp-imagemin": "^9.1.0",
+    "gulp-newer": "^1.4.0",
+    "gulp-rename": "^2.1.0",
+    "gulp-svgmin": "^4.1.0",
+    "gulp-terser": "^2.1.0",
+    "subset-font": "^2.4.0",
+    "through2": "^4.0.2"
+  }
+}

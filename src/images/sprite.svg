@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="icon-search" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M10 2a8 8 0 1 1 4.906 14.32l5.387 5.387-1.414 1.414-5.387-5.387A8 8 0 0 1 10 2m0 2a6 6 0 1 0 0 12a6 6 0 0 0 0-12"/>
+  </symbol>
+  <symbol id="icon-wave" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M2 14c2 0 2-2 4-2s2 2 4 2s2-2 4-2s2 2 4 2s2-2 4-2v2c-2 0-2 2-4 2s-2-2-4-2s-2 2-4 2s-2-2-4-2s-2 2-4 2zm0 4c2 0 2-2 4-2s2 2 4 2s2-2 4-2s2 2 4 2s2-2 4-2v2c-2 0-2 2-4 2s-2-2-4-2s-2 2-4 2s-2-2-4-2s-2 2-4 2z"/>
+  </symbol>
+  <symbol id="icon-mountain" viewBox="0 0 24 24">
+    <path fill="currentColor" d="m2 20l6-9l4 6l3-4l7 7zM8 11l1.7-2.5L12 12h-2z"/>
+  </symbol>
+  <symbol id="icon-column" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M4 3h16v3H4zm2 4h3v10H6zm5 0h2v10h-2zm4 0h3v10h-3zM4 18h16v3H4z"/>
+  </symbol>
+  <symbol id="icon-compass" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2m4.95 5.05l-2.12 7.07l-7.07 2.12l2.12-7.07zM12 10.6A1.4 1.4 0 1 0 13.4 12A1.4 1.4 0 0 0 12 10.6"/>
+  </symbol>
+</svg>

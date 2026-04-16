@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c9f1ff"/><stop offset="1" stop-color="#7ec8e3"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <path d="M0 360 L180 180 L340 360Z" fill="#4b6cb7"/>
+  <path d="M220 360 L420 130 L620 360Z" fill="#355c7d"/>
+  <rect y="360" width="800" height="140" fill="#2a9d8f"/>
+  <text x="34" y="56" fill="#133" font-size="34" font-family="Arial">Queenstown</text>
+</svg>

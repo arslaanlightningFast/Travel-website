@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#f0fff4"/>
+  <rect y="350" width="800" height="150" fill="#7cb342"/>
+  <g fill="#4f772d">
+    <rect x="120" y="210" width="30" height="140"/>
+    <rect x="200" y="190" width="30" height="160"/>
+    <rect x="280" y="220" width="30" height="130"/>
+    <rect x="360" y="180" width="30" height="170"/>
+    <rect x="440" y="210" width="30" height="140"/>
+    <rect x="520" y="200" width="30" height="150"/>
+    <rect x="600" y="225" width="30" height="125"/>
+  </g>
+  <circle cx="650" cy="95" r="42" fill="#ffe66d"/>
+  <text x="34" y="56" fill="#1b4332" font-size="36" font-family="Arial">Kyoto</text>
+</svg>

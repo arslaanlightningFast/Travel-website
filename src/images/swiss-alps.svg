@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#d9edff"/><stop offset="1" stop-color="#90caf9"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <polygon points="80,430 260,140 430,430" fill="#78909c"/>
+  <polygon points="300,430 500,90 730,430" fill="#546e7a"/>
+  <polygon points="500,90 565,195 430,195" fill="#eceff1"/>
+  <text x="34" y="56" fill="#123" font-size="34" font-family="Arial">Swiss Alps</text>
+</svg>
