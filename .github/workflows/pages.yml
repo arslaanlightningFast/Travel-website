@@ -34,6 +34,7 @@ jobs:
           sed -i 's|\.\./css/|css/|g' dist/index.html dist/destination.html
           sed -i 's|\.\./js/|js/|g' dist/index.html dist/destination.html
           sed -i 's|\.\./images/|images/|g' dist/index.html dist/destination.html
+          sed -i 's|\.\./fonts/|fonts/|g' dist/index.html dist/destination.html
 
       - name: Upload dist artifact
         uses: actions/upload-pages-artifact@v3

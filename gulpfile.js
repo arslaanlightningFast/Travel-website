@@ -43,6 +43,10 @@ function bundleTask() {
   return src(paths.js).pipe(concat("bundle.min.js")).pipe(terser()).pipe(dest(`${paths.dist}/js`));
 }
 
+function serviceWorkerTask() {
+  return src("service-worker.js").pipe(dest(paths.dist));
+}
+
 function fontTask() {
   return src(paths.fonts).pipe(newer(`${paths.dist}/fonts`)).pipe(dest(`${paths.dist}/fonts`));
 }
@@ -72,5 +76,9 @@ function watchTask() {
   watch(paths.fonts, fontTask);
 }
 
-exports.build = series(parallel(htmlTask, cssTask, jsTask, imageTask, svgTask, fontTask), bundleTask, parallel(gzipTask, brotliTask));
+exports.build = series(
+  parallel(htmlTask, cssTask, jsTask, imageTask, svgTask, fontTask, serviceWorkerTask),
+  bundleTask,
+  parallel(gzipTask, brotliTask)
+);
 exports.default = series(exports.build, watchTask);
