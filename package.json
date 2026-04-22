@@ -29,5 +29,10 @@
     "gulp-terser": "^2.1.0",
     "subset-font": "^2.4.0",
     "through2": "^4.0.2"
+  },
+  "dependencies": {
+    "@fontsource/poppins": "^5.2.7",
+    "gulp-brotli": "^3.0.0",
+    "gulp-gzip": "^1.4.2"
   }
 }

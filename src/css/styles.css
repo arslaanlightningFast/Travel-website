@@ -5,6 +5,30 @@
   --card-shadow: 0 12px 28px rgba(17, 38, 60, 0.12);
 }
 
+@font-face {
+  font-family: Poppins;
+  src: url("../fonts/poppins-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Poppins;
+  src: url("../fonts/poppins-latin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Poppins;
+  src: url("../fonts/poppins-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 * {
   box-sizing: border-box;
 }

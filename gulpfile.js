@@ -4,17 +4,16 @@ const terser = require("gulp-terser");
 const htmlmin = require("gulp-htmlmin");
 const svgmin = require("gulp-svgmin");
 const concat = require("gulp-concat");
-const rename = require("gulp-rename");
 const newer = require("gulp-newer");
-const through = require("through2");
-const subsetFont = require("subset-font");
+const gzip = require("gulp-gzip");
+const brotli = require("gulp-brotli");
 
 const paths = {
   html: "src/html/**/*.html",
   css: "src/css/**/*.css",
   js: "src/js/**/*.js",
   images: "src/images/**/*.{png,jpg,jpeg,gif,webp,svg}",
-  fonts: "src/fonts/**/*.ttf",
+  fonts: "src/fonts/**/*.{woff2,woff,ttf,otf}",
   dist: "dist"
 };
 
@@ -44,22 +43,25 @@ function bundleTask() {
   return src(paths.js).pipe(concat("bundle.min.js")).pipe(terser()).pipe(dest(`${paths.dist}/js`));
 }
 
-function fontSubsetTask() {
-  return src(paths.fonts)
+function fontTask() {
+  return src(paths.fonts).pipe(newer(`${paths.dist}/fonts`)).pipe(dest(`${paths.dist}/fonts`));
+}
+
+function gzipTask() {
+  return src("dist/**/*.{html,css,js,svg,json,xml,txt,ico}")
+    .pipe(gzip({ append: true, gzipOptions: { level: 9 } }))
+    .pipe(dest(paths.dist));
+}
+
+function brotliTask() {
+  return src("dist/**/*.{html,css,js,svg,json,xml,txt,ico}")
     .pipe(
-      through.obj(async function (file, _enc, cb) {
-        try {
-          const subset = await subsetFont(file.contents, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?-");
-          file.contents = Buffer.from(subset);
-          this.push(file);
-          cb();
-        } catch (error) {
-          cb(error);
-        }
+      brotli.compress({
+        extension: "br",
+        quality: 11
       })
     )
-    .pipe(rename({ suffix: ".subset" }))
-    .pipe(dest(`${paths.dist}/fonts`));
+    .pipe(dest(paths.dist));
 }
 
 function watchTask() {
@@ -67,8 +69,8 @@ function watchTask() {
   watch(paths.css, cssTask);
   watch(paths.js, jsTask);
   watch(paths.images, parallel(imageTask, svgTask));
-  watch(paths.fonts, fontSubsetTask);
+  watch(paths.fonts, fontTask);
 }
 
-exports.build = series(parallel(htmlTask, cssTask, jsTask, imageTask, svgTask, fontSubsetTask), bundleTask);
+exports.build = series(parallel(htmlTask, cssTask, jsTask, imageTask, svgTask, fontTask), bundleTask, parallel(gzipTask, brotliTask));
 exports.default = series(exports.build, watchTask);
