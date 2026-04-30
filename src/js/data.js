@@ -4,7 +4,7 @@ window.TRAVEL_DESTINATIONS = [
     name: "Bali",
     country: "Indonesia",
     category: "beaches",
-    image: "../images/bali.svg",
+    image: "../images/bali.webp",
     shortDescription: "Tropical beaches, temples, and rich island culture.",
     description:
       "Bali is one of Southeast Asia's most loved islands, known for warm beaches, ocean sunsets, spiritual temples, and artistic villages. It offers relaxing coastal escapes and lively nightlife in one destination.",

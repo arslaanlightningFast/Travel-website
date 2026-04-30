@@ -1,5 +1,6 @@
 const STATIC_CACHE = "travel-static-v2";
 const RUNTIME_CACHE = "travel-runtime-v2";
+const IMAGE_CACHE = "travel-images-v1";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -9,7 +10,7 @@ const CORE_ASSETS = [
   "./js/main.js",
   "./js/destination.js",
   "./images/sprite.svg",
-  "./images/bali.svg",
+  "./images/bali.webp",
   "./images/swiss-alps.svg",
   "./images/rome.svg",
   "./images/queenstown.svg",
@@ -42,7 +43,9 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => ![STATIC_CACHE, RUNTIME_CACHE].includes(key)).map((key) => caches.delete(key)))
+      Promise.all(
+        keys.filter((key) => ![STATIC_CACHE, RUNTIME_CACHE, IMAGE_CACHE].includes(key)).map((key) => caches.delete(key))
+      )
     )
   );
   self.clients.claim();
@@ -56,6 +59,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   const isCDNRequest = url.origin === "https://cdn.jsdelivr.net";
   const isNavigationRequest = event.request.mode === "navigate";
+  const isImageRequest = event.request.destination === "image";
 
   if (isNavigationRequest) {
     event.respondWith(
@@ -69,6 +73,25 @@ self.addEventListener("fetch", (event) => {
           const cachedPage = await caches.match("./index.html");
           return cachedPage || Response.error();
         })
+    );
+    return;
+  }
+
+  if (isImageRequest) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        const refresh = fetch(event.request)
+          .then((response) => {
+            if (response && response.status === 200) {
+              const copy = response.clone();
+              caches.open(IMAGE_CACHE).then((cache) => cache.put(event.request, copy));
+            }
+            return response;
+          })
+          .catch(() => cached);
+
+        return cached || refresh;
+      })
     );
     return;
   }
@@ -89,5 +112,6 @@ self.addEventListener("fetch", (event) => {
         return cached || networkFetch;
       })
     );
+    return;
   }
 });
